@@ -14,7 +14,7 @@ void world_sampler::seed_players_into(std::vector<player_snapshot>& fresh, std::
 {
     if (!m_services || !m_addresses)
         return;
-    VESTA_PERF_SCOPE(seed_targets_read);
+    NOVA_PERF_SCOPE(seed_targets_read);
     static const auto controller_pawn = SCHEMA("CCSPlayerController", "m_hPlayerPawn"_id);
     static const auto controller_helmet = SCHEMA("CCSPlayerController", "m_bPawnHasHelmet"_id);
     static const auto pawn_health = SCHEMA("C_BaseEntity", "m_iHealth"_id);

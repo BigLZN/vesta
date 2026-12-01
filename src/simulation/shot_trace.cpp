@@ -514,9 +514,9 @@ void writer_main() noexcept
         const auto open_segment = [&]
         {
             if (!queue.explicit_directory && part == 0)
-                log = queue.directory / L"vesta.seed-trace.jsonl";
+                log = queue.directory / L"NOVA.seed-trace.jsonl";
             else
-                log = queue.directory / std::format(L"vesta.{}.{}.{:06}.jsonl", queue.pid, queue.started_qpc, part);
+                log = queue.directory / std::format(L"NOVA.{}.{}.{:06}.jsonl", queue.pid, queue.started_qpc, part);
             file.open(log, std::ios::binary | std::ios::app);
             if (!file)
                 throw std::runtime_error("open trace segment");
@@ -548,7 +548,7 @@ void writer_main() noexcept
                         close_admission(queue);
                         stop_reason = "disk_reserve";
                         std::ofstream stop(queue.stop_path, std::ios::app);
-                        stop << "vesta disk_reserve\n";
+                        stop << "NOVA disk_reserve\n";
                     }
                 }
                 disk_at = marker_now;
@@ -688,12 +688,12 @@ void initialize()
                        auto& queue = output();
                        try
                        {
-                           const auto length = GetEnvironmentVariableW(L"VESTA_SEED_TRACE_DIR", nullptr, 0);
+                           const auto length = GetEnvironmentVariableW(L"NOVA_SEED_TRACE_DIR", nullptr, 0);
                            if (length)
                            {
                                std::wstring path(length, L'\0');
                                const auto copied =
-                                   GetEnvironmentVariableW(L"VESTA_SEED_TRACE_DIR", path.data(), length);
+                                   GetEnvironmentVariableW(L"NOVA_SEED_TRACE_DIR", path.data(), length);
                                if (!copied || copied >= length)
                                    return;
                                path.resize(copied);
@@ -736,7 +736,7 @@ bool enabled() noexcept
     static const bool requested = []
     {
         wchar_t value[2]{};
-        const bool request = GetEnvironmentVariableW(L"VESTA_SEED_TRACE", value, 2) == 1 && value[0] == L'1';
+        const bool request = GetEnvironmentVariableW(L"NOVA_SEED_TRACE", value, 2) == 1 && value[0] == L'1';
         if (request)
             initialize();
         return request;

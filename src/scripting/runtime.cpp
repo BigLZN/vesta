@@ -783,7 +783,7 @@ void runtime_t::implementation::script_instance::hook(lua_State* state, lua_Debu
 {
     auto* script = self(state);
     if (script && clock::now() > script->callback_deadline)
-        luaL_error(state, "Vesta Lua callback exceeded its execution budget");
+        luaL_error(state, "NOVA Lua callback exceeded its execution budget");
 }
 
 void runtime_t::implementation::script_instance::set_error(std::string value, const script_state next)
@@ -1981,7 +1981,7 @@ void runtime_t::implementation::script_instance::register_api()
     set_function(lua, "mouse_button", api_input_mouse_button);
     lua_setfield(lua, -2, "input");
 
-    lua_setglobal(lua, "vesta");
+    lua_setglobal(lua, "NOVA");
 }
 
 int runtime_t::implementation::script_instance::api_log(lua_State* state)

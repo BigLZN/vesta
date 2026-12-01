@@ -14,7 +14,7 @@ aimbot_t::build_seed_plan(std::uintptr_t pawn, const foundation::vec3& view_angl
                           std::chrono::steady_clock::time_point now, bool memoize,
                           const simulation::seed_window::recoil_pair* snapshot_recoil)
 {
-    VESTA_PERF_SCOPE(seed_plan_build);
+    NOVA_PERF_SCOPE(seed_plan_build);
     (void)host_session;
     (void)now;
     (void)memoize;

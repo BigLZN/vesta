@@ -14,45 +14,45 @@
     },
     {
       "name": "debug",
-      "displayName": "vesta Debug (console)",
+      "displayName": "nova Debug (console)",
       "description": "Debug build with console and diagnostics",
       "inherits": "msvc-base",
       "binaryDir": "${sourceDir}/build/debug"
     },
     {
       "name": "release",
-      "displayName": "vesta Release (clean)",
+      "displayName": "nova Release (clean)",
       "description": "Optimized release build without the console module",
       "inherits": "msvc-base",
       "binaryDir": "${sourceDir}/build/release",
       "cacheVariables": {
-        "VESTA_PERF_LOG": "OFF",
-        "VESTA_WINDOWED_PROFILE": "OFF",
-        "VESTA_WINDOWED_SESSION": "OFF",
-        "VESTA_OUTPUT_NAME": "vesta"
+        "NOVA_PERF_LOG": "OFF",
+        "NOVA_WINDOWED_PROFILE": "OFF",
+        "NOVA_WINDOWED_SESSION": "OFF",
+        "NOVA_OUTPUT_NAME": "nova"
       }
     },
     {
       "name": "profile",
-      "displayName": "vesta optimized CPU profiling",
+      "displayName": "nova optimized CPU profiling",
       "inherits": "release",
       "binaryDir": "${sourceDir}/build/profile",
       "cacheVariables": {
-        "VESTA_PERF_LOG": "ON",
-        "VESTA_OUTPUT_NAME": "vesta-profile"
+        "NOVA_PERF_LOG": "ON",
+        "NOVA_OUTPUT_NAME": "nova-profile"
       }
     }
   ],
   "buildPresets": [
     {
       "name": "debug",
-      "displayName": "Build vesta Debug",
+      "displayName": "Build nova Debug",
       "configurePreset": "debug",
       "configuration": "Debug"
     },
     {
       "name": "release",
-      "displayName": "Build vesta Release",
+      "displayName": "Build nova Release",
       "configurePreset": "release",
       "configuration": "Release"
     },

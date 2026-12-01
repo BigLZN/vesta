@@ -24,7 +24,7 @@ namespace
 {
 constexpr auto k_max_script_bytes = detail::max_script_bytes;
 constexpr std::size_t k_max_module_name = 64;
-constexpr const char* k_loaded_key = "vesta.sandbox.loaded";
+constexpr const char* k_loaded_key = "NOVA.sandbox.loaded";
 
 [[nodiscard]] bool sha256_hex(const std::string_view bytes, std::string& out)
 {
@@ -207,7 +207,7 @@ void open_restricted(lua_State* state, const std::filesystem::path& script_folde
     lua_setfield(state, -2, "dump");
     lua_pop(state, 1);
 
-    luaL_requiref(state, "vesta.full_os", luaopen_os, 0);
+    luaL_requiref(state, "NOVA.full_os", luaopen_os, 0);
     lua_createtable(state, 0, 4);
     for (const char* name : {"clock", "time", "date", "difftime"})
     {

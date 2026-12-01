@@ -1,6 +1,6 @@
 #pragma once
 
-#if defined(VESTA_SEED_LOG) && VESTA_SEED_LOG
+#if defined(NOVA_SEED_LOG) && NOVA_SEED_LOG
 #include <diagnostics/log.hpp>
 #include <foundation/math/vector.hpp>
 #include <game/memory/bound_services.hpp>
@@ -340,7 +340,7 @@ inline void seed_file_write(const std::string& line)
         g_seed_file.open(directory / L"seed_trace.log", std::ios::out | std::ios::app);
         if (g_seed_file.is_open())
         {
-            g_seed_file << "# vesta seed trace; unix_ms is std::system_clock epoch\n";
+            g_seed_file << "# NOVA seed trace; unix_ms is std::system_clock epoch\n";
         }
     }
     if (g_seed_file.is_open())
@@ -383,7 +383,7 @@ inline void seed_stats_flush(std::chrono::steady_clock::time_point now)
 }
 }
 
-#define VESTA_SEED_COUNT(field) (++::features::aimbot::research::g_seed_stats.field)
+#define NOVA_SEED_COUNT(field) (++::features::aimbot::research::g_seed_stats.field)
 #else
-#define VESTA_SEED_COUNT(field) ((void)0)
+#define NOVA_SEED_COUNT(field) ((void)0)
 #endif

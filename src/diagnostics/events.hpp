@@ -6,7 +6,7 @@
 
 namespace diagnostics
 {
-#define VESTA_JOURNAL_EVENTS(X)                                                                                        \
+#define NOVA_JOURNAL_EVENTS(X)                                                                                        \
     X(bootstrap_begin, "bootstrap.begin")                                                                              \
     X(bootstrap_exit, "bootstrap.exit")                                                                                \
     X(bootstrap_exception, "bootstrap.exception")                                                                      \
@@ -120,18 +120,18 @@ namespace diagnostics
 
 enum class event : std::uint16_t
 {
-#define VESTA_JOURNAL_EVENT_ID(id, label) id,
-    VESTA_JOURNAL_EVENTS(VESTA_JOURNAL_EVENT_ID)
-#undef VESTA_JOURNAL_EVENT_ID
+#define NOVA_JOURNAL_EVENT_ID(id, label) id,
+    NOVA_JOURNAL_EVENTS(NOVA_JOURNAL_EVENT_ID)
+#undef NOVA_JOURNAL_EVENT_ID
 };
 
 inline constexpr std::array event_names{
-#define VESTA_JOURNAL_EVENT_NAME(id, label) std::string_view{label},
-    VESTA_JOURNAL_EVENTS(VESTA_JOURNAL_EVENT_NAME)
-#undef VESTA_JOURNAL_EVENT_NAME
+#define NOVA_JOURNAL_EVENT_NAME(id, label) std::string_view{label},
+    NOVA_JOURNAL_EVENTS(NOVA_JOURNAL_EVENT_NAME)
+#undef NOVA_JOURNAL_EVENT_NAME
 };
 
-#undef VESTA_JOURNAL_EVENTS
+#undef NOVA_JOURNAL_EVENTS
 
 inline constexpr std::size_t event_count = event_names.size();
 

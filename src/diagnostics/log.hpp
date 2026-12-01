@@ -47,7 +47,7 @@ private:
     void print([[maybe_unused]] message_level level, [[maybe_unused]] std::format_string<args_t...> pattern,
                [[maybe_unused]] args_t&&... args) const
     {
-#if defined(VESTA_ENABLE_CONSOLE) && VESTA_ENABLE_CONSOLE
+#if defined(NOVA_ENABLE_CONSOLE) && NOVA_ENABLE_CONSOLE
         write(level, message_code(pattern.get()), std::format(pattern, std::forward<args_t>(args)...));
 #endif
     }

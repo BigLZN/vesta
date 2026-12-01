@@ -208,7 +208,7 @@ bool panel_has_class(const std::uintptr_t panel, const runtime& runtime, const s
 
 bool panel_has_class_strict(const std::uintptr_t panel, const runtime& runtime, const std::string_view expected)
 {
-    return panel_has_class(panel, runtime, expected) && !panel_has_class(panel, runtime, "vesta-no-such-class");
+    return panel_has_class(panel, runtime, expected) && !panel_has_class(panel, runtime, "NOVA-no-such-class");
 }
 
 bool panel_flag_visible(const std::uintptr_t panel)

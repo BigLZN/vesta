@@ -398,7 +398,7 @@ void aimbot_t::tick()
     const auto cfg = runtime_config()->combat.get(ctx.weapon_type);
     const auto pawn = game::local_player().pawn();
     observe_shots_fired(pawn);
-#if defined(VESTA_SEED_LOG) && VESTA_SEED_LOG
+#if defined(NOVA_SEED_LOG) && NOVA_SEED_LOG
     research::impact_probe_poll(pawn, now);
     research::seed_stats_flush(now);
 #endif

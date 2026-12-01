@@ -11,7 +11,7 @@ namespace diagnostics
 {
 namespace
 {
-constexpr const char* build_configuration = VESTA_JOURNAL_CONFIGURATION;
+constexpr const char* build_configuration = NOVA_JOURNAL_CONFIGURATION;
 constexpr std::size_t path_capacity = 1024;
 constexpr LONGLONG record_limit = 16 * 1024;
 
@@ -48,7 +48,7 @@ LONG WINAPI filter(EXCEPTION_POINTERS* info) noexcept
     if (!g_recording.test_and_set())
     {
         line_buffer line;
-        line.text("crash version=" VESTA_JOURNAL_VERSION " build=" VESTA_JOURNAL_REVISION " config=");
+        line.text("crash version=" NOVA_JOURNAL_VERSION " build=" NOVA_JOURNAL_REVISION " config=");
         line.text(build_configuration);
         line.text(" code=");
         const auto* record = info ? info->ExceptionRecord : nullptr;

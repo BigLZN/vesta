@@ -42,29 +42,29 @@ private:
     const void* m_object;
     void (*m_call)(const void*);
 };
-inline ImVec4 k_bg_base{13.0f / 255.0f, 13.0f / 255.0f, 18.0f / 255.0f, 0.85f};
+inline ImVec4 k_bg_base{9.0f / 255.0f, 11.0f / 255.0f, 16.0f / 255.0f, 0.90f};
 
-inline ImVec4 k_bg_panel{20.0f / 255.0f, 20.0f / 255.0f, 26.0f / 255.0f, 0.70f};
+inline ImVec4 k_bg_panel{15.0f / 255.0f, 19.0f / 255.0f, 26.0f / 255.0f, 0.72f};
 
-inline ImVec4 k_bg_card{28.0f / 255.0f, 28.0f / 255.0f, 36.0f / 255.0f, 0.60f};
+inline ImVec4 k_bg_card{21.0f / 255.0f, 27.0f / 255.0f, 36.0f / 255.0f, 0.62f};
 
-inline ImVec4 k_bg_popup{13.0f / 255.0f, 13.0f / 255.0f, 18.0f / 255.0f, 0.78f};
+inline ImVec4 k_bg_popup{9.0f / 255.0f, 11.0f / 255.0f, 16.0f / 255.0f, 0.80f};
 
-inline ImVec4 k_bg_hover{1.0f, 1.0f, 1.0f, 0.08f};
+inline ImVec4 k_bg_hover{1.0f, 1.0f, 1.0f, 0.07f};
 
-inline ImVec4 k_accent{124.0f / 255.0f, 58.0f / 255.0f, 237.0f / 255.0f, 1.0f};
+inline ImVec4 k_accent{0.0f, 214.0f / 255.0f, 1.0f, 1.0f};
 
-inline ImVec4 k_text_main{248.0f / 255.0f, 248.0f / 255.0f, 242.0f / 255.0f, 1.0f};
+inline ImVec4 k_text_main{236.0f / 255.0f, 245.0f / 255.0f, 250.0f / 255.0f, 1.0f};
 
-inline ImVec4 k_text_muted{161.0f / 255.0f, 161.0f / 255.0f, 170.0f / 255.0f, 1.0f};
+inline ImVec4 k_text_muted{124.0f / 255.0f, 141.0f / 255.0f, 156.0f / 255.0f, 1.0f};
 
 inline ImVec4 k_border{1.0f, 1.0f, 1.0f, 0.06f};
 
-inline ImVec4 k_border_light{1.0f, 1.0f, 1.0f, 0.12f};
+inline ImVec4 k_border_light{0.0f, 214.0f / 255.0f, 1.0f, 0.16f};
 
-inline constexpr float k_menu_width = 950.0f;
+inline constexpr float k_menu_width = 1040.0f;
 
-inline constexpr float k_menu_height = 650.0f;
+inline constexpr float k_menu_height = 720.0f;
 
 [[nodiscard]] ImVec4 menu_color(const render::draw::rgba color);
 

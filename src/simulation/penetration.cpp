@@ -121,7 +121,7 @@ bool ballistics_t::penetration::run_seed(const foundation::vec3& origin, const f
                                          int hitbox_parts, bool allow_penetration, float minimum_damage,
                                          int required_hitbox, result& out) const
 {
-    VESTA_PERF_SCOPE(seed_penetration);
+    NOVA_PERF_SCOPE(seed_penetration);
     if (!simulation::collision().valid() || m_weapon_data.damage <= 0.0f || m_weapon_data.range <= 0.0f)
     {
         return false;

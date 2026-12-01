@@ -62,7 +62,7 @@ void map_loader::run(std::stop_token stop)
         {
             bool from_file{};
             {
-                VESTA_PERF_SCOPE(map_load);
+                NOVA_PERF_SCOPE(map_load);
                 simulation::collision_world built;
                 from_file = built.build_from_map_file(job->key, job->stop);
                 if (!from_file && !job->stop.stop_requested())

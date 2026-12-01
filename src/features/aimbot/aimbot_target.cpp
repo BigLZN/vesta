@@ -9,7 +9,7 @@ aimbot_t::target aimbot_t::choose_target(const foundation::vec3& eye_pos, const 
                                          const std::vector<game::player_snapshot>& players,
                                          const config::combat_profile::resolved_config& config, bool enforce_fov) const
 {
-    VESTA_PERF_SCOPE(aim_choose);
+    NOVA_PERF_SCOPE(aim_choose);
     target selected{};
     selected.fov = std::numeric_limits<float>::max();
     auto best_score = selected.fov;

@@ -146,7 +146,7 @@ void aimbot_t::triggerbot(const foundation::vec3& eye_pos, const foundation::vec
                           const std::vector<game::player_snapshot>& players,
                           const config::combat_profile::triggerbot& cfg)
 {
-    VESTA_PERF_SCOPE(aim_trigger);
+    NOVA_PERF_SCOPE(aim_trigger);
     auto now = std::chrono::steady_clock::now();
     const auto cancel_scheduled = [this]
     {
@@ -176,7 +176,7 @@ void aimbot_t::triggerbot(const foundation::vec3& eye_pos, const foundation::vec
 
     if (m_trigger_held)
     {
-        VESTA_SEED_COUNT(held_skip);
+        NOVA_SEED_COUNT(held_skip);
         note(23, std::chrono::duration<float, std::milli>(now - m_trigger_release_time).count(), 0.0f);
         return;
     }

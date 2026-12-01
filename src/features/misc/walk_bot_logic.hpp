@@ -540,7 +540,7 @@ struct recording
 {
     std::ostringstream out;
     out.precision(7);
-    out << "vesta-route 1 " << value.map << ' ' << value.team << ' ' << value.points.size() << '\n';
+    out << "NOVA-route 1 " << value.map << ' ' << value.team << ' ' << value.points.size() << '\n';
     for (const auto& point : value.points)
         out << point.position.x << ' ' << point.position.y << ' ' << point.position.z << ' '
             << static_cast<int>(point.flags) << '\n';
@@ -554,7 +554,7 @@ struct recording
     int version{};
     recording value{};
     std::size_t count{};
-    if (!(in >> magic >> version >> value.map >> value.team >> count) || magic != "vesta-route" || version != 1 ||
+    if (!(in >> magic >> version >> value.map >> value.team >> count) || magic != "NOVA-route" || version != 1 ||
         count > 100000 || (value.team != 2 && value.team != 3))
         return std::nullopt;
     value.points.reserve(count);

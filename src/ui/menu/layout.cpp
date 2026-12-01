@@ -63,8 +63,8 @@ void synchronize_menu_palette()
     for (auto* current = window; current; current = current->ParentWindow)
     {
         const auto name = std::string_view{current->Name ? current->Name : ""};
-        if (name == "##vesta_native_menu" || name == "##esp_visual_editor" || name == "##vesta_guide" ||
-            name == "##vesta_guide_dim")
+        if (name == "##NOVA_native_menu" || name == "##esp_visual_editor" || name == "##NOVA_guide" ||
+            name == "##NOVA_guide_dim")
             return true;
     }
     return false;
@@ -714,7 +714,7 @@ void draw_nav_icon(ImDrawList* draw, int icon, ImVec2 center, ImU32 color)
 
 bool nav_button(const char* label, bool active, int icon)
 {
-    ImGui::InvisibleButton(label, {200.0f, 48.0f});
+    ImGui::InvisibleButton(label, {148.0f, 40.0f});
     const auto clicked = ImGui::IsItemClicked();
     const auto hovered = ImGui::IsItemHovered();
     pointer_cursor_if_hovered();
@@ -725,14 +725,16 @@ bool nav_button(const char* label, bool active, int icon)
     const auto max = ImGui::GetItemRectMax();
     auto* draw = ImGui::GetWindowDrawList();
     if (active_t > 0.01f)
-        soft_shadow(draw, min, max, 14.0f, {0.0f, 5.0f}, 10.0f, {k_accent.x, k_accent.y, k_accent.z, 1.0f},
-                    active_t * 0.70f);
+        soft_shadow(draw, min, max, 12.0f, {0.0f, 4.0f}, 9.0f, {k_accent.x, k_accent.y, k_accent.z, 1.0f},
+                    active_t * 0.55f);
     const auto idle = ImVec4{k_bg_hover.x, k_bg_hover.y, k_bg_hover.z, k_bg_hover.w * hover_t};
     const auto background = mix(idle, k_accent, active_t);
-    draw->AddRectFilled(min, max, packed(background), 14.0f);
+    draw->AddRectFilled(min, max, packed(background), 12.0f);
+    if (active_t < 0.99f && hover_t > 0.01f)
+        draw->AddRect(min, max, packed(mix(k_border, k_border_light, hover_t)), 12.0f);
     const auto color = packed(mix(k_text_muted, ImVec4{1, 1, 1, 1}, std::max(hover_t, active_t)));
-    draw_nav_icon(draw, icon, {min.x + 27.0f, min.y + 24.0f}, color);
-    draw->AddText({min.x + 50.0f, min.y + (48.0f - ImGui::GetTextLineHeight()) * 0.5f}, color,
+    draw_nav_icon(draw, icon, {min.x + 24.0f, min.y + 20.0f}, color);
+    draw->AddText({min.x + 44.0f, min.y + (40.0f - ImGui::GetTextLineHeight()) * 0.5f}, color,
                   render::localization::tr(label));
     return clicked;
 }

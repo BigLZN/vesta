@@ -81,7 +81,7 @@ report_result export_report(const std::filesystem::path& logs_directory,
             return result;
         }
         std::string out;
-        out += "vesta-diagnostic-report schema=1 version=" VESTA_JOURNAL_VERSION " build=" VESTA_JOURNAL_REVISION "\n";
+        out += "NOVA-diagnostic-report schema=1 version=" NOVA_JOURNAL_VERSION " build=" NOVA_JOURNAL_REVISION "\n";
         if (!summary.empty())
         {
             out += "summary ";

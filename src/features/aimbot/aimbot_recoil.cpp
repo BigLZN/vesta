@@ -8,7 +8,7 @@ namespace features::aimbot
 {
 void aimbot_t::recoil_control(const config::combat_profile::aimbot& cfg, bool defer_input)
 {
-    VESTA_PERF_SCOPE(aim_recoil);
+    NOVA_PERF_SCOPE(aim_recoil);
     const auto clear_correction = [this](bool clear_burst)
     {
         m_rcs_raw = {};
@@ -177,7 +177,7 @@ void aimbot_t::recoil_control(const config::combat_profile::aimbot& cfg, bool de
 
 void aimbot_t::flush_recoil_input()
 {
-    VESTA_PERF_SCOPE(aim_flush);
+    NOVA_PERF_SCOPE(aim_flush);
     const auto limit = std::max(m_rcs_input_step, 1);
     const auto dx = std::clamp(static_cast<int>(m_rcs_pending_mouse.x), -limit, limit);
     const auto dy = std::clamp(static_cast<int>(m_rcs_pending_mouse.y), -limit, limit);

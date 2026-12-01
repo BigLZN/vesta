@@ -6,7 +6,7 @@
 #include <diagnostics/performance.hpp>
 #include <diagnostics/log.hpp>
 
-#if defined(VESTA_PERF_LOG) && VESTA_PERF_LOG
+#if defined(NOVA_PERF_LOG) && NOVA_PERF_LOG
 
 #include <bit>
 #include <filesystem>
@@ -143,8 +143,8 @@ std::filesystem::path output_directory{};
 
 [[nodiscard]] std::filesystem::path output_path()
 {
-#if defined(VESTA_PERF_TEST_OUTPUT)
-    return std::filesystem::path(VESTA_PERF_TEST_OUTPUT);
+#if defined(NOVA_PERF_TEST_OUTPUT)
+    return std::filesystem::path(NOVA_PERF_TEST_OUTPUT);
 #else
     const auto& directory = output_directory;
     if (directory.empty())

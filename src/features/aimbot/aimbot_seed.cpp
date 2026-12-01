@@ -172,14 +172,14 @@ void aimbot_t::observe_consumed_shot(const std::uintptr_t pawn, const int seed_t
     if (m_seed_phase_receipt.weapon && m_seed_phase_receipt.pressed_at <= now)
         m_seed_phase_receipt.shot_seen = true;
     features::visuals::event_log().mark_latest_trigger_consumed();
-#if defined(VESTA_SEED_LOG) && VESTA_SEED_LOG
+#if defined(NOVA_SEED_LOG) && NOVA_SEED_LOG
     if (research::g_press_sequence >= 0)
     {
         foundation::vec3 shot_angles{};
         int shot_sequence{-1};
         (void)m_seed_commands.read_angles(shot_angles, &shot_sequence);
         const auto latency_ms = std::chrono::duration<float, std::milli>(now - research::g_press_at).count();
-        VESTA_SEED_COUNT(shots);
+        NOVA_SEED_COUNT(shots);
         research::seed_file_write(std::format("SHOT research::unix_ms={} press_seq={} shot_seq={} seq_delta={} "
                                               "press_tick={} shot_tick={} tick_delta={} "
                                               "shot_angle=({:.4f},{:.4f}) latency={:.3f}",
@@ -823,7 +823,7 @@ void aimbot_t::seed_tick(ballistics_t& seed_shared)
         std::abs(terminal_recoil_index - final_ctx.recoil_index) > 0.001f || terminal_clip <= 0 ||
         terminal_clip != final_ctx.clip || terminal_reloading)
     {
-#if defined(VESTA_SEED_LOG) && VESTA_SEED_LOG
+#if defined(NOVA_SEED_LOG) && NOVA_SEED_LOG
         research::seed_file_write(std::format("GUARD research::unix_ms={} tick={}->{} hash_ok={} punch_ok={} "
                                               "recoil={:.4f}->{:.4f} clip={} reload={}",
                                               research::unix_ms(), final_tick, terminal_tick, same_hash_bucket,
@@ -976,13 +976,13 @@ void aimbot_t::seed_tick(ballistics_t& seed_shared)
     }
 
 
-#if defined(VESTA_SEED_LOG) && VESTA_SEED_LOG
+#if defined(NOVA_SEED_LOG) && NOVA_SEED_LOG
     foundation::vec3 press_command_angles{};
     research::g_press_sequence = -1;
     (void)m_seed_commands.read_angles(press_command_angles, &research::g_press_sequence);
     research::g_press_tick = final_tick;
     research::g_press_at = std::chrono::steady_clock::now();
-    VESTA_SEED_COUNT(presses);
+    NOVA_SEED_COUNT(presses);
     research::seed_file_write(std::format(
         "PRESS research::unix_ms={} seq={} tick={} target_tick={} phase={} "
         "hash=({:.4f},{:.4f}) punch=({:.4f},{:.4f}) "

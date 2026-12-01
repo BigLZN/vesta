@@ -29,14 +29,14 @@ int fail_startup(app::startup_failure failure)
     std::wstring message{text.what};
     message += L"\n\n";
     message += text.action;
-    message += L"\n\nDetails: %TEMP%\\vesta\\logs";
-    ::MessageBoxW(nullptr, message.c_str(), L"Vesta", MB_OK | MB_ICONERROR);
+    message += L"\n\nDetails: %TEMP%\\NOVA\\logs";
+    ::MessageBoxW(nullptr, message.c_str(), L"NOVA", MB_OK | MB_ICONERROR);
     return 1;
 }
 
 int run(int argc, char** argv)
 {
-#if defined(VESTA_SHOT_TRACE_ENABLED) && VESTA_SHOT_TRACE_ENABLED
+#if defined(NOVA_SHOT_TRACE_ENABLED) && NOVA_SHOT_TRACE_ENABLED
     if (const auto report = app::run_diagnostic_report(argc, argv))
         return *report;
 #else
@@ -56,8 +56,8 @@ int run(int argc, char** argv)
         diagnostics::emit(diagnostics::event::startup_instance_failed, diagnostics::severity::error,
                           diagnostics::code_domain::win32, instance.error());
         const auto message =
-            std::format(L"Vesta could not initialize its single-instance guard (Win32 {}).", instance.error());
-        ::MessageBoxW(nullptr, message.c_str(), L"Vesta startup", MB_OK | MB_ICONERROR);
+            std::format(L"NOVA could not initialize its single-instance guard (Win32 {}).", instance.error());
+        ::MessageBoxW(nullptr, message.c_str(), L"NOVA startup", MB_OK | MB_ICONERROR);
         return 1;
     }
 
@@ -79,9 +79,9 @@ int run(int argc, char** argv)
                           diagnostics::code_domain::mode, static_cast<std::uint32_t>(storage.stage));
         wchar_t message[256]{};
         std::swprintf(message, std::size(message),
-                      L"Vesta user data initialization failed (stage %u, code %lu). Original files were preserved.",
+                      L"NOVA user data initialization failed (stage %u, code %lu). Original files were preserved.",
                       static_cast<unsigned>(storage.stage), static_cast<unsigned long>(storage.error));
-        ::MessageBoxW(nullptr, message, L"Vesta user data", MB_OK | MB_ICONERROR);
+        ::MessageBoxW(nullptr, message, L"NOVA user data", MB_OK | MB_ICONERROR);
         return 1;
     }
     diagnostics::emit(diagnostics::event::startup_storage_ready);
@@ -214,14 +214,14 @@ int main(int argc, char** argv)
         diagnostics::emit(diagnostics::event::bootstrap_exception, diagnostics::severity::error,
                           diagnostics::code_domain::system, static_cast<std::uint32_t>(error.code().value()));
         wchar_t message[160]{};
-        std::swprintf(message, std::size(message), L"Vesta initialization failed (system error %d).",
+        std::swprintf(message, std::size(message), L"NOVA initialization failed (system error %d).",
                       error.code().value());
-        ::MessageBoxW(nullptr, message, L"Vesta startup", MB_OK | MB_ICONERROR);
+        ::MessageBoxW(nullptr, message, L"NOVA startup", MB_OK | MB_ICONERROR);
     }
     catch (...)
     {
         diagnostics::emit(diagnostics::event::bootstrap_exception, diagnostics::severity::error);
-        ::MessageBoxW(nullptr, L"Vesta initialization failed. Resources were released.", L"Vesta startup",
+        ::MessageBoxW(nullptr, L"NOVA initialization failed. Resources were released.", L"NOVA startup",
                       MB_OK | MB_ICONERROR);
     }
     return result;

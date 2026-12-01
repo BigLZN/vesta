@@ -8,7 +8,8 @@ namespace render::localization
 enum class id : int
 {
     en = 0,
-    ru = 1,
+    fr = 1,
+    ru = 2,
     count
 };
 

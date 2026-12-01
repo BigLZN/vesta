@@ -9,7 +9,7 @@ namespace platform::windows::data_storage
 {
 namespace
 {
-constexpr std::string_view marker_text = "vesta-data-migration=1\n";
+constexpr std::string_view marker_text = "NOVA-data-migration=1\n";
 constexpr unsigned maximum_tree_depth = 32;
 class migration final
 {
@@ -218,7 +218,7 @@ private:
             fail(migration_stage::validate_paths, static_cast<DWORD>(error.value()));
             return false;
         }
-        m_source = extended_path(parent / L"vesta");
+        m_source = extended_path(parent / L"NOVA");
         return true;
     }
     bool validate_source()

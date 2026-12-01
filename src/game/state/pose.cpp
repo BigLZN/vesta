@@ -76,7 +76,7 @@ std::shared_ptr<const player_pose_frame> player_pose_sampler::latest() const
 
 void player_pose_sampler::sample_once()
 {
-    VESTA_PERF_SCOPE(pose_sample);
+    NOVA_PERF_SCOPE(pose_sample);
     const auto now = std::chrono::steady_clock::now();
     const auto presentation = m_presentation.load(std::memory_order_acquire);
     const auto local = game::local_player().snapshot();

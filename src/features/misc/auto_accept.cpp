@@ -29,7 +29,7 @@ constexpr auto k_panorama_max_capacity = game::panorama::k_max_capacity;
 template<typename... arguments_t>
 void trace_auto_accept(std::format_string<arguments_t...> format, arguments_t&&... arguments)
 {
-#if defined(_DEBUG) || (defined(VESTA_PERF_LOG) && VESTA_PERF_LOG)
+#if defined(_DEBUG) || (defined(NOVA_PERF_LOG) && NOVA_PERF_LOG)
     const auto& directory = platform::windows::runtime_storage::paths().research_logs;
     const auto path = directory.empty() ? std::filesystem::path{} : directory / L"auto_accept.log";
     if (path.empty())

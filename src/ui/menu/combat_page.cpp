@@ -24,7 +24,7 @@ void menu_t::begin_combat_page(bool triggerbot)
 
     ImGui::SetCursorPos({14.0f, 68.0f});
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, {0.0f, 0.0f});
-    ImGui::BeginChild(triggerbot ? "##trigger_cards" : "##aim_cards", {682.0f, 568.0f}, false);
+    ImGui::BeginChild(triggerbot ? "##trigger_cards" : "##aim_cards", {1012.0f, 568.0f}, false);
     begin_cards(triggerbot ? "##trigger_grid" : "##aim_grid");
 }
 

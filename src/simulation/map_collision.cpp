@@ -1005,7 +1005,7 @@ bool append_entity_geometry(entity_geometry_sources& sources, std::vector<collis
 
     diagnostics::performance::record_counter(diagnostics::performance::counter::map_entity_changes);
     scan_profile.reset();
-    VESTA_PERF_SCOPE(map_entities_build);
+    NOVA_PERF_SCOPE(map_entities_build);
     for (const auto& instance : instances)
     {
         const auto* local = model_local(instance.model);
@@ -1181,7 +1181,7 @@ bool collision_world::build_from_map_file(const std::string& map_name_raw, const
 
 void collision_world::refresh_map_entities(std::stop_token stop)
 {
-    VESTA_PERF_SCOPE(map_entities_refresh);
+    NOVA_PERF_SCOPE(map_entities_refresh);
     if (stop.stop_requested())
         return;
     std::string map{};
@@ -1210,7 +1210,7 @@ void collision_world::refresh_map_entities(std::stop_token stop)
 
     auto built = std::make_shared<collision_world>();
     {
-        VESTA_PERF_SCOPE(map_entities_build);
+        NOVA_PERF_SCOPE(map_entities_build);
         built->m_triangles = std::move(entity_geometry);
         built->m_world_triangle_count = built->m_triangles.size();
         built->rebuild_accel();
@@ -1223,7 +1223,7 @@ void collision_world::refresh_map_entities(std::stop_token stop)
     std::size_t total_triangles{};
     std::size_t previous_entity_triangles{};
     {
-        VESTA_PERF_SCOPE(map_entities_publish);
+        NOVA_PERF_SCOPE(map_entities_publish);
         std::unique_lock lock(m_mutex);
         if (m_map_name != map || stop.stop_requested())
             return;

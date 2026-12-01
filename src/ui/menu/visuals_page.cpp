@@ -58,7 +58,7 @@ void draw_players_tab()
                               });
          });
 
-    card("box", "BOUNDING BOX", p.m_box.style == config::visual_profile::player::box::style_type::cornered ? 4 : 3,
+    card("box", "BOUNDING BOX", p.m_box.style == config::visual_profile::player::box::style_type::cornered ? 5 : 4,
          [&]
          {
              toggle_row("Show Box", p.m_box.enabled);
@@ -68,6 +68,7 @@ void draw_players_tab()
              p.m_box.style = static_cast<config::visual_profile::player::box::style_type>(style);
              if (style == 1)
                  slider_row("Corner Length", p.m_box.corner_length, 4.0f, 30.0f, "", 0.5f);
+             slider_row("Thickness", p.m_box.thickness, 0.5f, 6.0f, " px", 0.5f);
              toggle_popup_row("Background Fill", p.m_box.fill, 4,
                               [&]
                               {
@@ -519,7 +520,7 @@ void menu_t::draw_visuals()
 
     ImGui::SetCursorPos({14.0f, 68.0f});
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, {0.0f, 0.0f});
-    ImGui::BeginChild("##visual_cards", {682.0f, 568.0f}, false);
+    ImGui::BeginChild("##visual_cards", {1012.0f, 568.0f}, false);
     begin_cards("##visual_grid");
     tab_pages[std::clamp(m_visual_group, 0, static_cast<int>(std::size(tab_pages)) - 1)]();
     end_cards();

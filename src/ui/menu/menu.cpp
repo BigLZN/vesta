@@ -5,6 +5,7 @@
 #include <config/first_run.hpp>
 #include <game/input/bindings.hpp>
 #include <config/hotkeys.hpp>
+#include <config/settings.hpp>
 #include <features/visuals/visuals.hpp>
 #include <features/visuals/hitsound.hpp>
 #include <features/chams/preview.hpp>
@@ -159,7 +160,7 @@ void menu_t::draw()
         ImGui::SetNextWindowPos(initial_position, ImGuiCond_FirstUseEver);
         ImGui::SetNextWindowSize({k_menu_width, k_menu_height}, ImGuiCond_Always);
         ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, {0.0f, 0.0f});
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 20.0f);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 18.0f);
         ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
         ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarSize, 4.0f);
         ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarRounding, 10.0f);
@@ -167,7 +168,7 @@ void menu_t::draw()
         ImGui::PushStyleColor(ImGuiCol_ScrollbarBg, ImVec4{0, 0, 0, 0});
         ImGui::PushStyleColor(ImGuiCol_ScrollbarGrab, k_border_light);
         ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabHovered, k_text_muted);
-        ImGui::Begin("##vesta_native_menu", nullptr,
+        ImGui::Begin("##NOVA_native_menu", nullptr,
                      ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoBackground |
                          ImGuiWindowFlags_NoSavedSettings);
 
@@ -177,10 +178,10 @@ void menu_t::draw()
         g_menu_max = max;
         auto* draw = ImGui::GetWindowDrawList();
         draw->PushClipRectFullScreen();
-        soft_shadow(draw, min, max, 20.0f, {0.0f, 14.0f}, 34.0f, {0, 0, 0, 1}, 1.0f);
+        soft_shadow(draw, min, max, 18.0f, {0.0f, 14.0f}, 34.0f, {0, 0, 0, 1}, 1.0f);
         draw->PopClipRect();
-        draw->AddRectFilled(min, max, packed(k_bg_base), 20.0f);
-        draw->AddRect(min, max, packed(k_border), 20.0f);
+        draw->AddRectFilled(min, max, packed(k_bg_base), 18.0f);
+        draw->AddRect(min, max, packed(k_border), 18.0f);
         draw->AddLine({min.x + 20.0f, min.y + 1.0f}, {max.x - 20.0f, min.y + 1.0f}, IM_COL32(255, 255, 255, 20));
 
         push_menu_font(render::fonts().menu_regular_12);
@@ -208,40 +209,36 @@ void menu_t::draw()
 
 void menu_t::draw_sidebar()
 {
-    ImGui::SetCursorPos({0.0f, 0.0f});
-    ImGui::BeginChild("##sidebar", {240.0f, 650.0f}, false, ImGuiWindowFlags_NoScrollbar);
     const auto min = ImGui::GetWindowPos();
-    const auto max = ImVec2{min.x + 240.0f, min.y + 650.0f};
+    const auto max = ImVec2{min.x + k_menu_width, min.y + 84.0f};
     auto* draw = ImGui::GetWindowDrawList();
 
-    add_vertical_gradient_rounded(draw, min, max, IM_COL32(0, 0, 0, 26), IM_COL32(0, 0, 0, 76), 20.0f,
-                                  ImDrawFlags_RoundCornersLeft);
-    draw->AddLine({max.x - 1.0f, min.y}, {max.x - 1.0f, max.y}, packed(k_border));
+    draw->AddRectFilled(min, max, IM_COL32(0, 0, 0, 30));
+    draw->AddRectFilledMultiColor({min.x, max.y - 36.0f}, {max.x, max.y}, IM_COL32(0, 0, 0, 0),
+                                  IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 24), IM_COL32(0, 0, 0, 24));
+    draw->AddLine({min.x + 20.0f, max.y - 1.0f}, {max.x - 20.0f, max.y - 1.0f}, packed(k_border));
 
     const auto* brand = render::fonts().menu_brand_30;
     if (brand && brand->im_font)
     {
-        constexpr auto text = std::string_view{"VESTA"};
-        const auto brand_size = brand->font_size * 1.25f;
-        float width{};
-        for (const auto c : text)
-            width += brand->im_font->CalcTextSizeA(brand_size, FLT_MAX, 0.0f, &c, &c + 1).x;
-        constexpr auto letter_spacing = 2.5f;
-        width += letter_spacing * (text.size() - 1);
-        auto x = min.x + (240.0f - width) * 0.5f;
+        constexpr auto text = std::string_view{"NOVA"};
+        const auto brand_size = brand->font_size * 1.2f;
+        auto x = min.x + 28.0f;
         for (const auto c : text)
         {
-            draw->AddText(brand->im_font, brand_size, {x, min.y + (112.0f - brand_size) * 0.5f}, IM_COL32_WHITE, &c,
-                          &c + 1);
-            x += brand->im_font->CalcTextSizeA(brand_size, FLT_MAX, 0.0f, &c, &c + 1).x + letter_spacing;
+            draw->AddText(brand->im_font, brand_size, {x, min.y + 22.0f}, IM_COL32_WHITE, &c, &c + 1);
+            x += brand->im_font->CalcTextSizeA(brand_size, FLT_MAX, 0.0f, &c, &c + 1).x + 2.5f;
         }
+        const ImVec2 chip_min{x + 8.0f, min.y + 42.0f};
+        const ImVec2 chip_max{chip_min.x + 44.0f, chip_min.y + 18.0f};
+        draw->AddRectFilled(chip_min, chip_max, packed(ImVec4{k_accent.x, k_accent.y, k_accent.z, 0.16f}), 5.0f);
+        draw->AddText({chip_min.x + 8.0f, chip_min.y + 3.0f}, packed(k_accent), "0.1.0");
     }
 
     static constexpr const char* labels[]{"Aimbot", "Triggerbot", "Visuals", "Misc"};
-    ImGui::SetCursorPos({20.0f, 112.0f});
+    ImGui::SetCursorPos({200.0f, 22.0f});
     for (int i = 0; i < 4; ++i)
     {
-        ImGui::SetCursorPosX(20.0f);
         ImGui::PushID(i);
         const auto active = m_page == i;
         if (nav_button(labels[i], active, i) && !active)
@@ -251,19 +248,42 @@ void menu_t::draw_sidebar()
         }
         ImGui::PopID();
         if (i != 3)
-            ImGui::Dummy({0.0f, 6.0f});
+            ImGui::SameLine(0.0f, 8.0f);
     }
 
-    ImGui::EndChild();
+    static constexpr const char* codes[]{"EN", "FR", "RU"};
+    ImGui::SetCursorPos({k_menu_width - 188.0f, 27.0f});
+    for (int i = 0; i < 3; ++i)
+    {
+        ImGui::PushID(100 + i);
+        ImGui::InvisibleButton(codes[i], {48.0f, 30.0f});
+        pointer_cursor_if_hovered();
+        const auto item_id = ImGui::GetItemID();
+        const auto active = config::general_settings.language == i;
+        const auto active_t = animate_selection(item_id, active);
+        const auto hover_t = animate_state(g_hover_animations, item_id, ImGui::IsItemHovered());
+        const auto item_min = ImGui::GetItemRectMin();
+        const auto item_max = ImGui::GetItemRectMax();
+        const auto background = mix(mix(k_bg_card, k_bg_hover, hover_t), k_accent, active_t);
+        draw->AddRectFilled(item_min, item_max, packed(background), 8.0f);
+        if (active_t < 0.99f)
+            draw->AddRect(item_min, item_max, packed(k_border), 8.0f);
+        const auto code_size = ImGui::CalcTextSize(codes[i]);
+        draw->AddText({item_min.x + (48.0f - code_size.x) * 0.5f, item_min.y + (30.0f - code_size.y) * 0.5f},
+                      packed(mix(k_text_muted, ImVec4{1, 1, 1, 1}, active_t)), codes[i]);
+        if (ImGui::IsItemClicked() && !active)
+            config::general_settings.language = i;
+        ImGui::PopID();
+        if (i != 2)
+            ImGui::SameLine(0.0f, 8.0f);
+    }
 }
 
 void menu_t::draw_content()
 {
-    ImGui::SetCursorPos({240.0f, 0.0f});
-    ImGui::BeginChild("##content", {710.0f, 650.0f}, false, ImGuiWindowFlags_NoScrollbar);
+    ImGui::SetCursorPos({0.0f, 84.0f});
+    ImGui::BeginChild("##content", {k_menu_width, k_menu_height - 84.0f}, false, ImGuiWindowFlags_NoScrollbar);
     m_content_animation = std::min(1.0f, m_content_animation + ImGui::GetIO().DeltaTime / 0.14f);
-    const auto t = 1.0f - std::pow(1.0f - m_content_animation, 3.0f);
-    ImGui::SetCursorPosY((1.0f - t) * 4.0f);
 
     if (m_page == 0)
         draw_aimbot();

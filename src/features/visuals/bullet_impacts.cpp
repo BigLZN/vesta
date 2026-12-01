@@ -1809,7 +1809,7 @@ void bullet_impacts_t::update_state()
     const auto now = std::chrono::steady_clock::now();
     if (now >= m_next_capture)
     {
-        VESTA_PERF_SCOPE(bullet_feedback_capture);
+        NOVA_PERF_SCOPE(bullet_feedback_capture);
         m_next_capture = now + std::chrono::milliseconds(8);
         capture_shot();
         collect_exact_impacts();

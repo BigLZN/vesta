@@ -87,10 +87,10 @@ void runtime_session::start_workers()
     start(combat, workers::combat);
     start(lineup, workers::nade_helper);
     start(seed_trigger, workers::seed_trigger);
-#if defined(VESTA_ENABLE_CONSOLE) && VESTA_ENABLE_CONSOLE
+#if defined(NOVA_ENABLE_CONSOLE) && NOVA_ENABLE_CONSOLE
     start(watchdog, workers::watchdog);
 #endif
-#if defined(VESTA_WINDOWED_PROFILE) && VESTA_WINDOWED_PROFILE
+#if defined(NOVA_WINDOWED_PROFILE) && NOVA_WINDOWED_PROFILE
     m_workers.start(profile_timeout,
                     [this](std::stop_token token)
                     {

@@ -529,16 +529,16 @@ void overlay_t::draw_world(render::draw::draw_list& draw_list)
 
     if (m_use_gpu && config::general_settings.use_gpu)
     {
-        VESTA_PERF_SCOPE(chams);
+        NOVA_PERF_SCOPE(chams);
         features::chams::g_renderer.render_world_effects(m_rtv, m_render_width, m_render_height);
         features::chams::g_renderer.render_frame(m_rtv, m_render_width, m_render_height, pose_frame);
     }
     {
-        VESTA_PERF_SCOPE(player_esp);
+        NOVA_PERF_SCOPE(player_esp);
         features::visuals::player().render(draw_list, pose_frame);
     }
     {
-        VESTA_PERF_SCOPE(world_visuals);
+        NOVA_PERF_SCOPE(world_visuals);
         features::visuals::sound().on_render(draw_list);
         features::visuals::items().on_render(draw_list);
         features::visuals::projectiles().on_render(draw_list);
@@ -577,7 +577,7 @@ void overlay_t::build_frame()
     render::esp_text::flush(draw_list.m_im_draw_list);
 
     {
-        VESTA_PERF_SCOPE(overlay_panels);
+        NOVA_PERF_SCOPE(overlay_panels);
         const auto interactive = render::menu_open();
         m_hud_panels.draw_system_notices(interactive);
         m_hud_panels.draw_watermark(interactive);
@@ -591,7 +591,7 @@ void overlay_t::build_frame()
     }
 
     {
-        VESTA_PERF_SCOPE(menu);
+        NOVA_PERF_SCOPE(menu);
         ui::bound_menu().draw();
     }
     const auto menu_cursor = static_cast<int>(ImGui::GetMouseCursor());
@@ -603,14 +603,14 @@ void overlay_t::build_frame()
 void overlay_t::submit_frame()
 {
     {
-        VESTA_PERF_SCOPE(imgui_render);
+        NOVA_PERF_SCOPE(imgui_render);
         ImGui::EndFrame();
         ImGui::Render();
         ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
     }
     if (m_use_gpu && config::general_settings.use_gpu && !render::menu_open())
     {
-        VESTA_PERF_SCOPE(bloom_2d);
+        NOVA_PERF_SCOPE(bloom_2d);
         features::chams::g_renderer.render_2d_bloom(m_rtv, m_render_width, m_render_height);
     }
 }
@@ -623,7 +623,7 @@ overlay_t::present_outcome overlay_t::present_frame(ui::present_recovery& recove
     bool dropped{};
     while (true)
     {
-        VESTA_PERF_SCOPE(present);
+        NOVA_PERF_SCOPE(present);
         const UINT present_flags =
             (m_present_tearing_enabled ? DXGI_PRESENT_ALLOW_TEARING : 0) | DXGI_PRESENT_DO_NOT_WAIT;
         present_result = m_swap_chain->Present(0, present_flags);
@@ -744,7 +744,7 @@ bool overlay_t::run()
         const auto render_generation = m_presentation_generation;
         build_frame();
         {
-            VESTA_PERF_SCOPE(config_fingerprint);
+            NOVA_PERF_SCOPE(config_fingerprint);
             const auto now = std::chrono::steady_clock::now();
             if (observed_config.update())
             {
@@ -1397,7 +1397,7 @@ void overlay_t::request_file(const file_request kind)
             std::optional<std::wstring> chosen{};
             if (kind == file_request::choose_config_folder)
             {
-                chosen = pick_folder(m_hwnd, L"Choose a folder for Vesta configs");
+                chosen = pick_folder(m_hwnd, L"Choose a folder for NOVA configs");
             }
             else
             {
@@ -1414,12 +1414,12 @@ void overlay_t::request_file(const file_request kind)
                 if (kind == file_request::import_lua)
                 {
                     ofn.lpstrFilter = L"Lua scripts (*.lua)\0*.lua\0";
-                    ofn.lpstrTitle = L"Import Lua script into Vesta";
+                    ofn.lpstrTitle = L"Import Lua script into NOVA";
                 }
                 else
                 {
-                    ofn.lpstrFilter = L"Vesta config (*.cfg)\0*.cfg\0";
-                    ofn.lpstrTitle = L"Import a Vesta config";
+                    ofn.lpstrFilter = L"NOVA config (*.cfg)\0*.cfg\0";
+                    ofn.lpstrTitle = L"Import a NOVA config";
                 }
                 if (::GetOpenFileNameW(&ofn))
                     chosen = std::wstring{path.c_str()};

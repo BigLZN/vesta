@@ -11,7 +11,7 @@ namespace diagnostics
 
 bool logger::open([[maybe_unused]] std::string_view title)
 {
-#if defined(VESTA_ENABLE_CONSOLE) && VESTA_ENABLE_CONSOLE
+#if defined(NOVA_ENABLE_CONSOLE) && NOVA_ENABLE_CONSOLE
     m_output = ::GetStdHandle(STD_OUTPUT_HANDLE);
     if (!m_output || m_output == INVALID_HANDLE_VALUE)
         return false;
@@ -41,7 +41,7 @@ void logger::record(const message_level level, const std::string_view pattern) n
 void logger::write([[maybe_unused]] message_level level, [[maybe_unused]] std::uint32_t code,
                    [[maybe_unused]] std::string_view message) const
 {
-#if defined(VESTA_ENABLE_CONSOLE) && VESTA_ENABLE_CONSOLE
+#if defined(NOVA_ENABLE_CONSOLE) && NOVA_ENABLE_CONSOLE
     const auto marker = [level]() -> std::string_view
     {
         switch (level)

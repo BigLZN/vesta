@@ -60,7 +60,7 @@ bool read_fields(std::uintptr_t object, std::array<snapshot_field, Count> fields
 bool ballistics_t::seed_weapon(std::uintptr_t pawn, std::uintptr_t controller, const foundation::vec3& velocity,
                                context& output)
 {
-    VESTA_PERF_SCOPE(seed_weapon_read);
+    NOVA_PERF_SCOPE(seed_weapon_read);
     (void)velocity;
     output = {};
     if (!pawn || !controller)

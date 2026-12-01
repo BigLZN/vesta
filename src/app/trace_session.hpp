@@ -2,7 +2,7 @@
 
 namespace app::trace_session
 {
-#if defined(VESTA_SHOT_TRACE_ENABLED) && VESTA_SHOT_TRACE_ENABLED
+#if defined(NOVA_SHOT_TRACE_ENABLED) && NOVA_SHOT_TRACE_ENABLED
 void initialize();
 void shutdown() noexcept;
 #else

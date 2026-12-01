@@ -456,7 +456,7 @@ void draw_overlay_tab()
     card_in_column("interface", "INTERFACE", 3, 0,
                    [&]
                    {
-                       static constexpr const char* languages[]{"English", "Русский"};
+                       static constexpr const char* languages[]{"English", "Français", "Русский"};
                        select_row("Language", p.language, languages);
                        p.language = std::clamp(p.language, 0, config::general_profile::k_language_count - 1);
                        static constexpr std::array dpi_scales{0.50f, 0.75f, 1.00f, 1.25f, 1.50f};
@@ -581,7 +581,7 @@ void menu_t::draw_misc()
 
     ImGui::SetCursorPos({14.0f, 68.0f});
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, {0.0f, 0.0f});
-    ImGui::BeginChild("##misc_cards", {682.0f, 568.0f}, false);
+    ImGui::BeginChild("##misc_cards", {1012.0f, 568.0f}, false);
     begin_cards("##misc_grid");
     tab_pages[std::clamp(m_misc_group, 0, static_cast<int>(std::size(tab_pages)) - 1)]();
     end_cards();

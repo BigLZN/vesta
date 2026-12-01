@@ -162,7 +162,7 @@ void game(control control)
     auto next_map_probe = std::chrono::steady_clock::time_point{};
     std::string last_map{};
     map_name_reader map_name;
-#if defined(VESTA_WINDOWED_PROFILE) && VESTA_WINDOWED_PROFILE
+#if defined(NOVA_WINDOWED_PROFILE) && NOVA_WINDOWED_PROFILE
     auto next_profile_state = std::chrono::steady_clock::time_point{};
 #endif
 
@@ -172,7 +172,7 @@ void game(control control)
     control.sleep_for(std::chrono::milliseconds(500));
 
     std::uint64_t iterations{0};
-#if defined(VESTA_ENABLE_CONSOLE) && VESTA_ENABLE_CONSOLE
+#if defined(NOVA_ENABLE_CONSOLE) && NOVA_ENABLE_CONSOLE
     auto last_heartbeat = std::chrono::steady_clock::now();
 #endif
 
@@ -186,11 +186,11 @@ void game(control control)
 
         g_game_step.store(0, std::memory_order_relaxed);
         {
-            VESTA_PERF_SCOPE(local_update);
+            NOVA_PERF_SCOPE(local_update);
             game::local_player().update();
         }
 
-#if defined(VESTA_WINDOWED_PROFILE) && VESTA_WINDOWED_PROFILE
+#if defined(NOVA_WINDOWED_PROFILE) && NOVA_WINDOWED_PROFILE
         if (std::chrono::steady_clock::now() >= next_profile_state)
         {
             next_profile_state = std::chrono::steady_clock::now() + std::chrono::seconds(1);
@@ -201,7 +201,7 @@ void game(control control)
 
         g_game_step.store(1, std::memory_order_relaxed);
         {
-            VESTA_PERF_SCOPE(auto_accept);
+            NOVA_PERF_SCOPE(auto_accept);
             features::misc::auto_accept().tick();
         }
         features::misc::match_flow().tick();
@@ -223,7 +223,7 @@ void game(control control)
             {
                 g_game_step.store(2, std::memory_order_relaxed);
                 {
-                    VESTA_PERF_SCOPE(entity_refresh);
+                    NOVA_PERF_SCOPE(entity_refresh);
                     game::entity_index().refresh();
                 }
                 next_idle_entity_refresh = loop_now + std::chrono::milliseconds(500);
@@ -231,23 +231,23 @@ void game(control control)
 
             g_game_step.store(3, std::memory_order_relaxed);
             {
-                VESTA_PERF_SCOPE(world_update);
+                NOVA_PERF_SCOPE(world_update);
                 game::world().run(app::context().menu.is_open());
             }
             {
-                VESTA_PERF_SCOPE(grenade_prediction_tick);
+                NOVA_PERF_SCOPE(grenade_prediction_tick);
                 features::visuals::grenade_prediction().tick();
             }
             {
-                VESTA_PERF_SCOPE(bullet_feedback_tick);
+                NOVA_PERF_SCOPE(bullet_feedback_tick);
                 features::visuals::bullet_impacts().tick();
             }
             {
-                VESTA_PERF_SCOPE(bomb_update);
+                NOVA_PERF_SCOPE(bomb_update);
                 features::visuals::bomb().tick();
             }
             {
-                VESTA_PERF_SCOPE(radar_update);
+                NOVA_PERF_SCOPE(radar_update);
                 features::visuals::radar().tick();
             }
 
@@ -289,7 +289,7 @@ void game(control control)
         }
 
         g_game_step.store(7, std::memory_order_relaxed);
-#if defined(VESTA_ENABLE_CONSOLE) && VESTA_ENABLE_CONSOLE
+#if defined(NOVA_ENABLE_CONSOLE) && NOVA_ENABLE_CONSOLE
         const auto now = std::chrono::steady_clock::now();
         if (now - last_heartbeat >= std::chrono::seconds(3))
         {
@@ -362,15 +362,15 @@ void combat(control control)
         {
             if (shared_ballistics_requested())
             {
-                VESTA_PERF_SCOPE(ballistics_tick);
+                NOVA_PERF_SCOPE(ballistics_tick);
                 simulation::ballistics().tick();
             }
             {
-                VESTA_PERF_SCOPE(aim_tick);
+                NOVA_PERF_SCOPE(aim_tick);
                 features::aimbot::aim().tick();
             }
             {
-                VESTA_PERF_SCOPE(grenade_aim_tick);
+                NOVA_PERF_SCOPE(grenade_aim_tick);
                 features::aimbot::grenade_aim().tick();
             }
         }
@@ -401,13 +401,13 @@ void movement(control control)
     while (!control.stopping())
     {
         {
-            VESTA_PERF_SCOPE(movement_loop);
+            NOVA_PERF_SCOPE(movement_loop);
             {
-                VESTA_PERF_SCOPE(bhop_tick);
+                NOVA_PERF_SCOPE(bhop_tick);
                 features::misc::bhop().tick();
             }
             {
-                VESTA_PERF_SCOPE(auto_stop_tick);
+                NOVA_PERF_SCOPE(auto_stop_tick);
                 features::misc::auto_stop().tick();
             }
             features::misc::walk_bot().tick();
@@ -430,7 +430,7 @@ void nade_helper(control control)
     while (!control.stopping())
     {
         {
-            VESTA_PERF_SCOPE(nade_helper_tick);
+            NOVA_PERF_SCOPE(nade_helper_tick);
             features::misc::nade_helper().tick();
         }
         const auto snapshot = config::get_runtime_snapshot();
@@ -456,7 +456,7 @@ void seed_trigger(control control)
         bool configured{};
         bool latency_requested{};
         {
-            VESTA_PERF_SCOPE(seed_trigger_tick);
+            NOVA_PERF_SCOPE(seed_trigger_tick);
             can_run = app::context().overlay.combat_input_ready() && !app::context().menu.is_open();
             configured = snapshot && snapshot->combat.seed_trigger_configured();
             if (!can_run)

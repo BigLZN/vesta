@@ -23,8 +23,8 @@ constexpr float k_height = 470.0f;
 constexpr float k_margin = 48.0f;
 constexpr float k_radius = 22.0f;
 constexpr float k_content_width = k_width - 2.0f * k_margin;
-constexpr const char* k_window_name = "##vesta_guide";
-constexpr const char* k_dim_name = "##vesta_guide_dim";
+constexpr const char* k_window_name = "##NOVA_guide";
+constexpr const char* k_dim_name = "##NOVA_guide_dim";
 
 float ease_out(float t)
 {
@@ -251,7 +251,7 @@ void draw_panel(ImDrawList* draw, const ImVec2 origin, const float appear)
 void draw_title(const guide_content& content, const int step)
 {
     namespace loc = render::localization;
-    constexpr const char* titles[guide_steps]{"Welcome to Vesta", "Hotkeys", "Good to know", "Performance"};
+    constexpr const char* titles[guide_steps]{"Welcome to NOVA", "Hotkeys", "Good to know", "Performance"};
     const auto size = ImGui::GetFontSize() * 1.6f;
     const auto position = content.screen(40.0f);
     content.draw->AddText(ImGui::GetFont(), size, position, faded(k_text_main, content.alpha), loc::tr(titles[step]));
@@ -260,17 +260,17 @@ void draw_title(const guide_content& content, const int step)
     content.draw->AddText({position.x, position.y + size + 4.0f}, faded(k_text_muted, content.alpha), counter);
 }
 
-void draw_language_step(const guide_content& content, float (&hover)[2], const float dt)
+void draw_language_step(const guide_content& content, float (&hover)[3], const float dt)
 {
     content.paragraph(k_content_top, "Choose your language. It applies at once and is saved with your settings.",
                       false);
     constexpr float gap = 14.0f, card_height = 112.0f;
-    const float card_width = (k_content_width - gap) * 0.5f;
-    constexpr const char* names[]{"English", "Русский"};
-    constexpr const char* hints[]{"Interface in English", "Интерфейс на русском"};
+    const float card_width = (k_content_width - gap * 2.0f) / 3.0f;
+    constexpr const char* names[]{"English", "Français", "Русский"};
+    constexpr const char* hints[]{"Interface in English", "Interface en français", "Интерфейс на русском"};
     const int current = config::general_settings.language;
     auto* draw = content.draw;
-    for (int i = 0; i < 2; ++i)
+    for (int i = 0; i < 3; ++i)
     {
         const auto row = content.screen(k_content_top + 62.0f);
         const ImVec2 min{row.x + static_cast<float>(i) * (card_width + gap), row.y};
@@ -292,17 +292,17 @@ void draw_language_step(const guide_content& content, float (&hover)[2], const f
         {
             card(draw, min, max, content.alpha, hover[i]);
         }
-        const auto size = ImGui::GetFontSize() * 1.6f;
-        draw->AddText(ImGui::GetFont(), size, {min.x + 22.0f, min.y + 26.0f}, faded(k_text_main, content.alpha),
+        const auto size = ImGui::GetFontSize() * 1.35f;
+        draw->AddText(ImGui::GetFont(), size, {min.x + 18.0f, min.y + 26.0f}, faded(k_text_main, content.alpha),
                       names[i]);
-        draw->AddText({min.x + 22.0f, min.y + 26.0f + size + 6.0f}, faded(k_text_muted, content.alpha), hints[i]);
+        draw->AddText({min.x + 18.0f, min.y + 26.0f + size + 6.0f}, faded(k_text_muted, content.alpha), hints[i]);
         if (selected)
         {
-            const ImVec2 badge{max.x - 26.0f, min.y + 26.0f};
-            draw->AddCircleFilled(badge, 10.0f, faded(k_accent, content.alpha), 24);
+            const ImVec2 badge{max.x - 20.0f, min.y + 24.0f};
+            draw->AddCircleFilled(badge, 9.0f, faded(k_accent, content.alpha), 24);
             const auto tick = faded({1, 1, 1, 1}, content.alpha);
-            draw->AddLine({badge.x - 4.5f, badge.y + 0.5f}, {badge.x - 1.5f, badge.y + 3.5f}, tick, 1.8f);
-            draw->AddLine({badge.x - 1.5f, badge.y + 3.5f}, {badge.x + 4.5f, badge.y - 3.0f}, tick, 1.8f);
+            draw->AddLine({badge.x - 4.0f, badge.y + 0.5f}, {badge.x - 1.5f, badge.y + 3.0f}, tick, 1.8f);
+            draw->AddLine({badge.x - 1.5f, badge.y + 3.0f}, {badge.x + 4.0f, badge.y - 2.5f}, tick, 1.8f);
         }
         if (clicked && !selected)
             config::general_settings.language = i;
@@ -339,7 +339,7 @@ void draw_hotkeys_step(const guide_content& content, const char*& message)
         const char* label;
         std::uint16_t current;
         std::uint16_t* chosen;
-    } rows[]{{"Open / close the menu", keys.menu, &menu_choice}, {"Exit Vesta", keys.exit, &exit_choice}};
+    } rows[]{{"Open / close the menu", keys.menu, &menu_choice}, {"Exit NOVA", keys.exit, &exit_choice}};
     float y = k_content_top + 62.0f;
     for (const auto& row : rows)
     {
@@ -379,8 +379,8 @@ void draw_notes_step(const guide_content& content)
     card(content.draw, min, {min.x + k_content_width, min.y + data_height}, content.alpha);
     ImGui::SetCursorPos({k_margin + content.slide + 18.0f, k_content_top + 10.0f});
     ImGui::PushTextWrapPos(k_margin + content.slide + k_content_width - 18.0f);
-    ImGui::TextUnformatted(loc::tr("Settings, cache and logs live in %TEMP%\\vesta. Cleaning tools may remove it; "
-                                   "Vesta then starts with default settings."));
+    ImGui::TextUnformatted(loc::tr("Settings, cache and logs live in %TEMP%\\nova. Cleaning tools may remove it; "
+                                   "NOVA then starts with default settings."));
     ImGui::PopTextWrapPos();
     ImGui::SetCursorPos({k_margin + content.slide + 18.0f, k_content_top + data_height - 44.0f});
     if (guide_button(loc::tr("Open data folder"), 190.0f, false))
@@ -395,7 +395,7 @@ void draw_notes_step(const guide_content& content)
         const char* name;
         const char* label;
     } hints[]{{config::lifecycle_key_name(keys.menu), "Open / close the menu"},
-              {config::lifecycle_key_name(keys.exit), "Exit Vesta"}};
+              {config::lifecycle_key_name(keys.exit), "Exit NOVA"}};
     float line = min.y + 14.0f;
     for (const auto& hint : hints)
     {
@@ -414,7 +414,7 @@ void draw_performance_step(const guide_content& content)
 {
     namespace loc = render::localization;
     content.paragraph(k_content_top,
-                      "Vesta is external: it runs next to the game as its own program and uses your computer's "
+                      "NOVA is external: it runs next to the game as its own program and uses your computer's "
                       "resources, mostly the CPU, and the GPU for some features.",
                       false);
 

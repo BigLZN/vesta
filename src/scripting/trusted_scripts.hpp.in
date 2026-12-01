@@ -7,5 +7,5 @@ namespace scripting::trusted
 {
 
 
-inline constexpr std::array<std::string_view, 1> k_sha256{"@VESTA_RADAR_SHA256@"};
+inline constexpr std::array<std::string_view, 1> k_sha256{"@NOVA_RADAR_SHA256@"};
 }

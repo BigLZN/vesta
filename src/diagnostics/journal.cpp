@@ -14,7 +14,7 @@ namespace diagnostics
 namespace
 {
 static_assert(std::atomic<std::uint64_t>::is_always_lock_free);
-constexpr const char* build_configuration = VESTA_JOURNAL_CONFIGURATION;
+constexpr const char* build_configuration = NOVA_JOURNAL_CONFIGURATION;
 
 class file_sink final
 {
@@ -91,7 +91,7 @@ public:
             return false;
         char header[256]{};
         const auto header_count = std::snprintf(header, sizeof(header), "schema=1 version=%s build=%s config=%s\n",
-                                                VESTA_JOURNAL_VERSION, VESTA_JOURNAL_REVISION, build_configuration);
+                                                NOVA_JOURNAL_VERSION, NOVA_JOURNAL_REVISION, build_configuration);
         if (header_count <= 0 || static_cast<std::size_t>(header_count) >= sizeof(header))
         {
             fail(ERROR_BUFFER_OVERFLOW);
@@ -354,7 +354,7 @@ void journal::writer(journal_options options) noexcept
                 output.session(), ++output_sequence, item.sequence, item.elapsed_ms, static_cast<int>(label.size()),
                 label.data(), static_cast<unsigned>(item.level), static_cast<unsigned>(item.domain),
                 static_cast<unsigned>(item.owner), static_cast<unsigned long>(item.code), repeats,
-                VESTA_JOURNAL_VERSION, VESTA_JOURNAL_REVISION, build_configuration);
+                NOVA_JOURNAL_VERSION, NOVA_JOURNAL_REVISION, build_configuration);
             if (count <= 0 || static_cast<std::size_t>(count) >= sizeof(line) ||
                 !output.line(std::string_view{line, static_cast<std::size_t>(count)}))
                 m_storage_lost.fetch_add(repeats ? repeats : 1, std::memory_order_relaxed);
@@ -392,7 +392,7 @@ void journal::writer(journal_options options) noexcept
                     char line[256]{};
                     const auto n = std::snprintf(
                         line, sizeof(line), "session=%016llx seq=%llu dropped=%llu version=%s build=%s config=%s\n",
-                        output.session(), ++output_sequence, lost, VESTA_JOURNAL_VERSION, VESTA_JOURNAL_REVISION,
+                        output.session(), ++output_sequence, lost, NOVA_JOURNAL_VERSION, NOVA_JOURNAL_REVISION,
                         build_configuration);
                     if (n > 0 && static_cast<std::size_t>(n) < sizeof(line))
                         (void)output.line(std::string_view{line, static_cast<std::size_t>(n)});

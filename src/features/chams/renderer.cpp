@@ -1625,7 +1625,7 @@ void renderer::resolve_msaa(ID3D11RenderTargetView* backbuffer_rtv, const std::v
 
 bool renderer::ensure_world_geometry()
 {
-    VESTA_PERF_SCOPE(chams_geometry);
+    NOVA_PERF_SCOPE(chams_geometry);
     const auto geometry = simulation::collision().render_geometry();
     static_assert(sizeof(foundation::vec3) == 12);
     static_assert(std::is_trivially_copyable_v<foundation::vec3>);
@@ -1696,7 +1696,7 @@ bool renderer::ensure_world_geometry()
 void renderer::draw_world_depth(ID3D11DepthStencilView* dsv, const std::vector<screen_volume>& occlusion_volumes,
                                 const foundation::matrix4& view_projection)
 {
-    VESTA_PERF_SCOPE(chams_world_depth);
+    NOVA_PERF_SCOPE(chams_world_depth);
     m_context->OMSetRenderTargets(0, nullptr, dsv);
     m_context->IASetInputLayout(m_world_input_layout);
     m_context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
@@ -2038,7 +2038,7 @@ void renderer::add_2d_bloom_triangle(const float x0, const float y0, const float
 void renderer::render_2d_bloom(ID3D11RenderTargetView* backbuffer_rtv, const UINT target_width,
                                const UINT target_height)
 {
-    VESTA_PERF_SCOPE(chams_world_effects);
+    NOVA_PERF_SCOPE(chams_world_effects);
     if (!m_bloom_2d_enabled || !m_ready || !backbuffer_rtv || m_bloom_2d_vertices.empty() ||
         !ensure_bloom_targets(target_width, target_height))
         return;

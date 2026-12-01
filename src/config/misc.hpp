@@ -263,20 +263,20 @@ struct general_profile
         float required_shoot_speed{34.0f};
     } m_auto_stop{};
 
-    static constexpr int k_language_count = 2;
+    static constexpr int k_language_count = 3;
     int language{0};
     float menu_scale{1.0f};
     struct interface_palette
     {
-        foundation::rgba background{13, 13, 18, 217};
-        foundation::rgba panel{20, 20, 26, 179};
-        foundation::rgba card{28, 28, 36, 153};
-        foundation::rgba popup{13, 13, 18, 199};
-        foundation::rgba accent{124, 58, 237, 255};
-        foundation::rgba text{248, 248, 242, 255};
-        foundation::rgba muted_text{161, 161, 170, 255};
-        foundation::rgba border{255, 255, 255, 15};
-        foundation::rgba hover{255, 255, 255, 20};
+        foundation::rgba background{9, 11, 16, 232};
+        foundation::rgba panel{15, 19, 26, 186};
+        foundation::rgba card{21, 27, 36, 160};
+        foundation::rgba popup{9, 11, 16, 206};
+        foundation::rgba accent{0, 214, 255, 255};
+        foundation::rgba text{236, 245, 250, 255};
+        foundation::rgba muted_text{124, 141, 156, 255};
+        foundation::rgba border{255, 255, 255, 14};
+        foundation::rgba hover{255, 255, 255, 18};
     } palette{};
 
     bool auto_accept{true};

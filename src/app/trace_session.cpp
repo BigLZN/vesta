@@ -30,7 +30,7 @@ void initialize()
     if (!simulation::shot_trace::enabled())
         return;
     wchar_t directory[32768]{};
-    const auto size = GetEnvironmentVariableW(L"VESTA_SEED_TRACE_DIR", directory, std::size(directory));
+    const auto size = GetEnvironmentVariableW(L"NOVA_SEED_TRACE_DIR", directory, std::size(directory));
     if (!size || size >= std::size(directory))
         return;
     const auto root = std::filesystem::path(directory).parent_path();

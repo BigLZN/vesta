@@ -81,7 +81,7 @@ struct target_record
     foundation::vec3 origin{}, velocity{};
     std::array<capsule_record, 32> capsules{};
 };
-#if defined(VESTA_SHOT_TRACE_ENABLED) && VESTA_SHOT_TRACE_ENABLED
+#if defined(NOVA_SHOT_TRACE_ENABLED) && NOVA_SHOT_TRACE_ENABLED
 std::int64_t qpc_now() noexcept;
 void submit_target(const target_record& value) noexcept;
 #else
@@ -96,7 +96,7 @@ struct decision_scope
     decision_reason reason{decision_reason::snapshot};
     bool enabled{true};
     cycle_record record{};
-#if defined(VESTA_SHOT_TRACE_ENABLED) && VESTA_SHOT_TRACE_ENABLED
+#if defined(NOVA_SHOT_TRACE_ENABLED) && NOVA_SHOT_TRACE_ENABLED
     explicit decision_scope(decision_reason value = decision_reason::snapshot, bool active = true) noexcept;
     ~decision_scope();
 #else
@@ -109,7 +109,7 @@ struct decision_scope
 private:
     decision_scope* previous{};
 };
-#if defined(VESTA_SHOT_TRACE_ENABLED) && VESTA_SHOT_TRACE_ENABLED
+#if defined(NOVA_SHOT_TRACE_ENABLED) && NOVA_SHOT_TRACE_ENABLED
 void initialize();
 bool enabled() noexcept;
 void shutdown() noexcept;
@@ -139,7 +139,7 @@ struct ray_sample
     std::uint32_t seed{};
     int pellet{-1};
 };
-#if defined(VESTA_SHOT_TRACE_ENABLED) && VESTA_SHOT_TRACE_ENABLED
+#if defined(NOVA_SHOT_TRACE_ENABLED) && NOVA_SHOT_TRACE_ENABLED
 void input(std::uintptr_t pawn, std::uintptr_t weapon, int tick, int next_tick, foundation::vec3 angles,
            foundation::vec3 next_angles, float inaccuracy, float spread, float recoil, std::uintptr_t target,
            float fraction, foundation::vec3 view, foundation::vec3 punch, foundation::vec3 velocity, int player_tick,
