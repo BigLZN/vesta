@@ -69,8 +69,7 @@ struct visual_profile
             layout_element armor{0.50f, 1.012f, 1.0f};
             layout_element flags{0.949290633f, -0.009056670f, 1.0f};
         } m_layout{};
-
-        struct box
+struct box
         {
             enum class style_type : std::uint8_t
             {
@@ -81,7 +80,8 @@ struct visual_profile
             style_type style{style_type::cornered};
             bool fill{false};
             bool outline{false};
-            float corner_length{10.0f};
+            float corner_length{14.0f};
+            float thickness{1.0f};
             foundation::rgba visible_color{220, 60, 60, 255};
             foundation::rgba occluded_color{160, 50, 50, 180};
 

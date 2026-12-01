@@ -363,6 +363,7 @@ static void to_json(json& j, const visual_profile::player::box& b)
              {"fill", b.fill},
              {"outline", b.outline},
              {"corner_length", b.corner_length},
+             {"thickness", b.thickness},
              {"visible_color", b.visible_color},
              {"occluded_color", b.occluded_color},
              {"fill_visible_color", b.fill_visible_color},
@@ -376,6 +377,7 @@ static void from_json(const json& j, visual_profile::player::box& b)
     read_field(j, "fill", b.fill);
     read_field(j, "outline", b.outline);
     read_field(j, "corner_length", b.corner_length);
+    read_field(j, "thickness", b.thickness);
     read_field(j, "visible_color", b.visible_color);
     read_field(j, "occluded_color", b.occluded_color);
     read_field(j, "fill_visible_color", b.fill_visible_color);

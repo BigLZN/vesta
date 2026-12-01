@@ -597,7 +597,7 @@ void player_t::paint_frame(render::draw::draw_list& draw_list, const game::bound
             draw_list.add_rect(x, y, w, h, render::draw::rgba(0, 0, 0, 200), 2.0f);
         }
 
-        draw_list.add_rect(x, y, w, h, color, 1.0f);
+        draw_list.add_rect(x, y, w, h, color, std::clamp(cfg.thickness, 1.0f, 6.0f));
     }
     else
     {
@@ -609,7 +609,7 @@ void player_t::paint_frame(render::draw::draw_list& draw_list, const game::bound
             draw_list.add_rect_cornered(x, y, w, h, render::draw::rgba(0, 0, 0, 200), corner, 2.0f);
         }
 
-        draw_list.add_rect_cornered(x, y, w, h, color, corner, 1.0f);
+        draw_list.add_rect_cornered(x, y, w, h, color, corner, std::clamp(cfg.thickness, 1.0f, 6.0f));
     }
 }
 
